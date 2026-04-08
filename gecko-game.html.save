@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>壁虎小冒險 · 善惡抉擇 (音效+動畫版)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; image-rendering: crisp-edges; image-rendering: pixelated; }
+    body { 
+      background: #1e3a2f; 
+      background-image: radial-gradient(#2d5a46 2px, #1a2f25 2px); 
+      background-size: 32px 32px; 
+      min-height: 100vh; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      font-family: 'Press Start 2P', 'Courier New', 'VT323', monospace; 
+      padding: 1.5rem; 
+      margin: 0; 
+      font-size: 20px; 
+    }
+    .gameboy { 
+      max-width: 1400px; 
+      width: 100%; 
+      background: #fef2df; 
+      border: 8px solid #3c2a1f; 
+      border-radius: 32px; 
+      box-shadow: 18px 18px 0px #1f140c; 
+      padding: 1.5rem; 
+      transition: all 0.2s;
+    }
+    .screen { 
+      background: #fff7e8; 
+      border: 6px solid #b87c4f; 
+      border-radius: 32px; 
+      padding: 2rem 2rem 2.5rem 2rem; 
+      box-shadow: inset 0 0 0 3px #f5e2b0, 0 12px 0 #6b4c2c; 
+      animation: fadeInScale 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    /* 動畫 */
+    @keyframes fadeInScale {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(0.9); opacity: 0; }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeGecko {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      10% { transform: translate(-1px, -2px) rotate(-1deg); }
+      20% { transform: translate(-3px, 0px) rotate(1deg); }
+      30% { transform: translate(3px, 2px) rotate(0deg); }
+      40% { transform: translate(1px, -1px) rotate(1deg); }
+      50% { transform: translate(-1px, 2px) rotate(-1deg); }
+      60% { transform: translate(-3px, 1px) rotate(0deg); }
+      70% { transform: translate(3px, 1px) rotate(-1deg); }
+      80% { transform: translate(-1px, -1px) rotate(1deg); }
+      90% { transform: translate(1px, 2px) rotate(0deg); }
+      100% { transform: translate(0, 0) rotate(0); }
+    }
+    @keyframes blinkCorrect {
+      0% { background-color: #c8e6c9; border-left-color: #2e7d32; }
+      50% { background-color: #a5d6a7; border-left-color: #1b5e20; box-shadow: 0 0 0 4px #a5d6a7; }
+      100% { background-color: #c8e6c9; border-left-color: #2e7d32; }
+    }
+    @keyframes blinkWrong {
+      0% { background-color: #ffcdd2; border-left-color: #c62828; }
+      50% { background-color: #ef9a9a; border-left-color: #b71c1c; box-shadow: 0 0 0 4px #ef9a9a; }
+      100% { background-color: #ffcdd2; border-left-color: #c62828; }
+    }
+    .pixel-title { 
+      font-size: 3rem; 
+      font-weight: bold; 
+      text-align: center; 
+      letter-spacing: 4px; 
+      color: #3a2a1f; 
+      text-shadow: 5px 5px 0 #c9aa6f; 
+      margin-bottom: 1.5rem; 
+    }
+    .story-text { 
+      font-size: 1.8rem; 
+      line-height: 1.6; 
+      background: #fef0da; 
+      padding: 1.5rem; 
+      border-radius: 28px; 
+      border-left: 14px solid #d6a15a; 
+      font-family: 'Courier New', monospace; 
+      font-weight: bold; 
+      color: #2d2418; 
+      margin: 1.5rem 0; 
+      display: flex; 
+      flex-wrap: wrap; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 1.5rem; 
+    }
+    .scenario-inline-img { 
+      width: 360px; 
+      max-width: 90%; 
+      height: auto; 
+      object-fit: contain; 
+      image-rendering: pixelated; 
+      background: #e2d5b6; 
+      border-radius: 28px; 
+      padding: 12px; 
+      box-shadow: inset 0 0 0 3px #f9efcf, 0 8px 0 #aa8e5e; 
+      transition: transform 0.2s;
+    }
+    .scenario-inline-img:hover { transform: scale(1.02); }
+    .choices-pixel { display: flex; flex-wrap: wrap; gap: 2rem; margin: 2.5rem 0 1.5rem; justify-content: center; }
+    .pixel-btn { 
+      background: #d9c294; 
+      border: none; 
+      font-family: 'Press Start 2P', monospace; 
+      font-size: 1.3rem; 
+      font-weight: bold; 
+      padding: 16px 32px; 
+      color: #2a2418; 
+      text-align: center; 
+      box-shadow: 0 8px 0 #7a5a3a; 
+      cursor: pointer; 
+      transition: all 0.05s linear; 
+      border-radius: 24px; 
+    }
+    .pixel-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #7a5a3a; }
+    .pixel-btn-large { font-size: 1.5rem; padding: 18px 36px; background: #b3a15c; color: #1e2b1a; box-shadow: 0 8px 0 #5a3e24; }
+    .choice-option { 
+      flex: 1; 
+      min-width: 260px; 
+      background: #ecdcaa; 
+      border-radius: 48px; 
+      padding: 1.5rem; 
+      text-align: center; 
+      font-size: 2rem; 
+      font-weight: bold; 
+      cursor: pointer; 
+      box-shadow: 0 10px 0 #836e48; 
+      transition: all 0.05s linear; 
+      animation: bouncePop 0.2s ease-out;
+    }
+    .choice-option:active { transform: translateY(5px); box-shadow: 0 5px 0 #836e48; }
+    .choice-option:hover { background: #f5e5b5; transform: scale(1.02); }
+    .consequence-dual { display: flex; flex-wrap: wrap; gap: 2rem; margin: 1.5rem 0; justify-content: center; }
+    .consequence-card { 
+      flex: 1; 
+      min-width: 320px; 
+      background: #f4e5cd; 
+      border-radius: 32px; 
+      padding: 1.5rem; 
+      border: 4px solid #a67942; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      text-align: center; 
+      transition: all 0.2s;
+      animation: bouncePop 0.25s ease-out;
+    }
+    .consequence-card.correct-badge { background: #c8e6c9; border-left: 16px solid #2e7d32; }
+    .consequence-card.wrong-badge { background: #ffcdd2; border-left: 16px solid #c62828; }
+    .consequence-img { 
+      width: 380px; 
+      max-width: 90%; 
+      height: auto; 
+      margin: 1rem 0; 
+      border-radius: 28px; 
+      background: #f1e3c9; 
+      padding: 10px; 
+      transition: transform 0.2s;
+    }
+    .badge-text { font-size: 1.1rem; background: #2f3e2e; display: inline-block; padding: 8px 18px; border-radius: 60px; color: white; margin-bottom: 15px; }
+    .choice-label { font-size: 1.3rem; font-weight: bold; margin: 12px 0; }
+    .continue-wrapper { text-align: center; margin-top: 2.5rem; }
+    .result-box { 
+      background: #2f2a1f; 
+      padding: 1.8rem; 
+      border-radius: 32px; 
+      text-align: center; 
+      color: #ffefc0; 
+      margin: 1.5rem 0; 
+      font-size: 1.3rem; 
+      animation: bouncePop 0.3s ease-out;
+    }
+    .gecko-emoji { font-size: 4rem; display: inline-block; transition: all 0.1s; }
+    .shake { animation: shakeGecko 0.5s ease-in-out; }
+    .blink-correct { animation: blinkCorrect 0.5s 2; }
+    .blink-wrong { animation: blinkWrong 0.5s 2; }
+    footer { text-align: center; font-size: 0.9rem; margin-top: 1.5rem; color: #866f48; }
+    @media (max-width: 800px) {
+      body { font-size: 16px; }
+      .pixel-title { font-size: 2rem; }
+      .story-text { font-size: 1.2rem; }
+      .choice-option { font-size: 1.4rem; min-width: 200px; padding: 1rem; }
+      .pixel-btn { font-size: 1rem; padding: 12px 20px; }
+      .consequence-img { width: 260px; }
+      .scenario-inline-img { width: 260px; }
+    }
+  </style>
+</head>
+<body>
+<div class="gameboy">
+  <!-- 畫面1 : 封面 -->
+  <div id="screen1" class="screen" style="display: block;">
+    <div class="pixel-title">🦎 TRAVEL TIME 🧭</div>
+    <div style="text-align: center; margin: 2rem 0;">
+      <div class="gecko-emoji" id="coverGecko">🐾 🦎 🌿</div>
+      <div class="story-text" style="text-align: center; font-size: 1.2rem; display: block; border-left: none;">與壁虎相遇 · 抉擇之旅</div>
+    </div>
+    <div class="continue-wrapper"><button id="startBtn" class="pixel-btn pixel-btn-large">🌟 START</button></div>
+    <footer>⚡ pixel moral choice + 音效動畫 ⚡</footer>
+  </div>
+
+  <!-- 畫面3 : 規則 -->
+  <div id="screen3" class="screen" style="display: none;">
+    <div class="pixel-title">📜 如何遊玩？</div>
+    <div class="story-text" style="display: block; text-align: center;">
+      ⚔️ 根據描述的情況，<br>🌟 選出對壁虎而言最合適的選項！<br>🧭 每個抉擇都會帶來不同後果，<br>&nbsp;&nbsp;學習善待小生命🌸。
+    </div>
+    <div class="continue-wrapper"><button id="continueRuleBtn" class="pixel-btn">▶ 繼續</button></div>
+  </div>
+
+  <!-- 畫面4 : 情境 + 選項 -->
+  <div id="screen4" class="screen" style="display: none;">
+    <div class="pixel-title">🏠 家中訪客</div>
+    <div class="story-text">
+      <img class="scenario-inline-img" src="https://i.imgur.com/MItBwia.png" alt="情境圖片" id="scenarioImg" onerror="this.style.display='none'">
+      <div><span>🦎 你在家中發現了一隻野生壁虎！</span><br><span>🤔 你應該怎麼做？</span></div>
+    </div>
+    <div class="choices-pixel">
+      <div id="choiceCatch" class="choice-option">🐾 捉住它！</div>
+      <div id="choiceLeave" class="choice-option">🍃 不打擾</div>
+    </div>
+    <footer>❤️ 為壁虎著想，做出最好的選擇</footer>
+  </div>
+
+  <!-- 畫面5 : 後果 -->
+  <div id="screen5" class="screen" style="display: none;">
+    <div class="pixel-title">⚖️ 後果</div>
+    <div class="story-text" style="display: block; text-align: center;">
+      ✨ 無論你的選擇是什麼，都將影響壁虎的一生 ✨<br>以下為兩種行為的真實結果：
+    </div>
+    <div class="consequence-dual" id="bothConsequencesArea"></div>
+    <div id="userChoiceHint" style="background:#e7dbbd; border-radius: 48px; padding: 0.8rem 1.2rem; text-align: center; margin-top: 1rem; font-size:1.1rem;">🤝 你選擇了：<span id="selectedActionText">—</span></div>
+    <div class="continue-wrapper"><button id="continueToResultBtn" class="pixel-btn">🔍 見證結局 ➕</button></div>
+  </div>
+
+  <!-- 畫面6 : 結局 -->
+  <div id="screen6" class="screen" style="display: none;">
+    <div class="pixel-title">🌿 壁虎的反應</div>
+    <div id="finalResultContent" class="result-box"></div>
+    <div class="choices-pixel" style="margin-top: 2rem;"><button id="restartGameBtn" class="pixel-btn">🔄 重新開始</button></div>
+    <footer id="thanksFooter" style="margin-top: 1.5rem;">✨ THANK YOU FOR PLAYING! ✨</footer>
+  </div>
+</div>
+
+<script>
+  // ==================== 音效系統 (Web Audio API 合成) ====================
+  let audioCtx = null;
+  let isAudioEnabled = false;
+
+  function initAudio() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    isAudioEnabled = true;
+  }
+
+  function playTone(frequency, duration, type = 'sine', volume = 0.2) {
+    if (!isAudioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = frequency;
+    gain.gain.value = volume;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.00001, now + duration);
+    osc.stop(now + duration);
+  }
+
+  function playClick() { playTone(880, 0.08, 'square', 0.1); }
+  function playSelect() { playTone(660, 0.12, 'triangle', 0.15); }
+  function playCorrect() { playTone(523.25, 0.2, 'sine', 0.2); setTimeout(() => playTone(659.25, 0.3, 'sine', 0.2), 150); }
+  function playWrong() { playTone(440, 0.25, 'sawtooth', 0.2); setTimeout(() => playTone(330, 0.3, 'sawtooth', 0.18), 180); }
+  function playTransition() { playTone(600, 0.1, 'sine', 0.12); setTimeout(() => playTone(800, 0.1, 'sine', 0.12), 100); }
+  function playEnding(isGood) { 
+    if(isGood) { playTone(523.25, 0.2, 'sine', 0.2); setTimeout(() => playTone(659.25, 0.2, 'sine', 0.2), 200); setTimeout(() => playTone(783.99, 0.4, 'sine', 0.2), 400); }
+    else { playTone(349.23, 0.3, 'sawtooth', 0.2); setTimeout(() => playTone(293.66, 0.4, 'sawtooth', 0.2), 300); }
+  }
+
+  // 音效初始化（需要用戶首次點擊）
+  function enableAudioOnFirstClick() {
+    if (isAudioEnabled) return;
+    initAudio();
+    // 播放一個靜音來解鎖
+    if (audioCtx) {
+      const buffer = audioCtx.createBuffer(1, 1, 22050);
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audioCtx.destination);
+      source.start();
+    }
+  }
+  document.body.addEventListener('click', enableAudioOnFirstClick, { once: true });
+
+  // ==================== 遊戲邏輯 ====================
+  const SCENARIO_IMAGE_URL = "https://i.imgur.com/MItBwia.png";
+  const WRONG_CONSEQUENCE_IMAGE_URL = "https://i.imgur.com/uV1tDIE.png";
+  const CORRECT_CONSEQUENCE_IMAGE_URL = "https://i.imgur.com/4YHEqUq.png";
+  
+  let selectedChoice = null;
+  const CORRECT_CHOICE = 'leave';
+  
+  const screen1 = document.getElementById('screen1');
+  const screen3 = document.getElementById('screen3');
+  const screen4 = document.getElementById('screen4');
+  const screen5 = document.getElementById('screen5');
+  const screen6 = document.getElementById('screen6');
+  
+  function showScreen(screenId) {
+    [screen1, screen3, screen4, screen5, screen6].forEach(s => s.style.display = 'none');
+    if (screenId === 1) screen1.style.display = 'block';
+    if (screenId === 3) screen3.style.display = 'block';
+    if (screenId === 4) screen4.style.display = 'block';
+    if (screenId === 5) screen5.style.display = 'block';
+    if (screenId === 6) screen6.style.display = 'block';
+    playTransition();
+  }
+  
+  function renderScreen5(userChoice) {
+    const bothArea = document.getElementById('bothConsequencesArea');
+    const catchConsequence = "⚠️ 壁虎會十分害怕，甚至會甩尾巴！<br> 壓力巨大，可能受傷。";
+    const leaveConsequence = "🍃 壁虎會感到安心！<br> 牠會默默幫你吃掉蚊蟲，成為家中守護者。";
+    
+    const wrongImgHtml = `<img class="consequence-img" src="${WRONG_CONSEQUENCE_IMAGE_URL}" alt="錯誤後果圖" onerror="this.style.display='none'">`;
+    const correctImgHtml = `<img class="consequence-img" src="${CORRECT_CONSEQUENCE_IMAGE_URL}" alt="正確後果圖" onerror="this.style.display='none'">`;
+    
+    bothArea.innerHTML = `
+      <div class="consequence-card wrong-badge" id="wrongCard">
+        <div class="badge-text">❌ 錯誤選擇 (傷害壁虎)</div>
+        ${wrongImgHtml}
+        <div class="choice-label">🐾 捉住它！</div>
+        <div style="font-size:1.1rem;">${catchConsequence}</div>
+      </div>
+      <div class="consequence-card correct-badge" id="correctCard">
+        <div class="badge-text">✅ 正確選擇 (友善守護)</div>
+        ${correctImgHtml}
+        <div class="choice-label">🍃 不打擾</div>
+        <div style="font-size:1.1rem;">${leaveConsequence}</div>
+      </div>
+    `;
+    document.getElementById('selectedActionText').innerHTML = (userChoice === 'catch') ? '🐾 「捉住它！」' : '🍃 「不打擾」';
+    
+    // 添加動畫閃爍效果
+    setTimeout(() => {
+      const wrongCard = document.getElementById('wrongCard');
+      const correctCard = document.getElementById('correctCard');
+      if (wrongCard) wrongCard.classList.add('blink-wrong');
+      if (correctCard) correctCard.classList.add('blink-correct');
+      setTimeout(() => {
+        if (wrongCard) wrongCard.classList.remove('blink-wrong');
+        if (correctCard) correctCard.classList.remove('blink-correct');
+      }, 800);
+    }, 100);
+  }
+  
+  function renderFinalResult(choice) {
+    const finalDiv = document.getElementById('finalResultContent');
+    const isGood = (choice !== 'catch');
+    if (choice === 'catch') {
+      finalDiv.innerHTML = `<div class="gecko-emoji" id="finalGecko">😨🦎💔</div><div style="font-size:1.6rem;font-weight:bold;margin:0.8rem 0;">⚠️ 捉住它！ ⚠️</div><div style="background:#3d2b1c;border-radius:24px;padding:1.2rem;">💥 壁虎會十分害怕，甚至會甩尾巴！<br>牠因為驚嚇而斷尾求生，內心充滿恐懼。<br>🚫 這並不是友善的對待方式。</div><div style="margin-top:1rem;font-size:1rem;">❌ 你選擇了錯誤的行為，壁虎受到傷害。</div>`;
+    } else {
+      finalDiv.innerHTML = `<div class="gecko-emoji" id="finalGecko">😌🦎🌿✨</div><div style="font-size:1.6rem;font-weight:bold;margin:0.8rem 0;">🍃 不打擾 · 溫柔相待</div><div style="background:#2f6b47;border-radius:24px;padding:1.2rem;">💚 壁虎會感到安心！<br>牠慢慢爬回縫隙，夜晚默默幫你吃掉蚊子。<br>🌟 這是對壁虎而言最合適的選擇！</div><div style="margin-top:1rem;font-size:1rem;">✅ 正確抉擇！與自然和平共處。</div>`;
+    }
+    // 結局動畫：壁虎晃動
+    const geckoDiv = document.getElementById('finalGecko');
+    if (geckoDiv) geckoDiv.classList.add('shake');
+    playEnding(isGood);
+  }
+  
+  // 事件綁定 + 音效
+  const startBtn = document.getElementById('startBtn');
+  const continueRuleBtn = document.getElementById('continueRuleBtn');
+  const choiceCatch = document.getElementById('choiceCatch');
+  const choiceLeave = document.getElementById('choiceLeave');
+  const continueToResultBtn = document.getElementById('continueToResultBtn');
+  const restartBtn = document.getElementById('restartGameBtn');
+  
+  startBtn.addEventListener('click', () => { playClick(); showScreen(3); });
+  continueRuleBtn.addEventListener('click', () => { playClick(); showScreen(4); });
+  
+  function handleChoice(choiceType) {
+    playSelect();
+    selectedChoice = choiceType;
+    renderScreen5(selectedChoice);
+    if (choiceType === 'catch') playWrong();
+    else playCorrect();
+    showScreen(5);
+  }
+  choiceCatch.addEventListener('click', () => handleChoice('catch'));
+  choiceLeave.addEventListener('click', () => handleChoice('leave'));
+  
+  continueToResultBtn.addEventListener('click', () => {
+    playClick();
+    if (!selectedChoice) selectedChoice = 'leave';
+    renderFinalResult(selectedChoice);
+    showScreen(6);
+  });
+  
+  restartBtn.addEventListener('click', () => {
+    playClick();
+    selectedChoice = null;
+    showScreen(1);
+    const coverGecko = document.getElementById('coverGecko');
+    if (coverGecko) coverGecko.classList.add('shake');
+    setTimeout(() => { if(coverGecko) coverGecko.classList.remove('shake'); }, 500);
+  });
+  
+  // 情境圖片錯誤隱藏
+  const scenarioImg = document.getElementById('scenarioImg');
+  if (scenarioImg) scenarioImg.onerror = () => scenarioImg.style.display = 'none';
+  
+  showScreen(1);
+  
+  // 為所有按鈕添加 hover 音效（滑鼠進入時播放輕微音效）
+  const allButtons = document.querySelectorAll('.pixel-btn, .choice-option');
+  allButtons.forEach(btn => {
+    btn.addEventListener('mouseenter', () => { playTone(1200, 0.05, 'sine', 0.05); });
+    btn.addEventListener('touchstart', (e) => { e.preventDefault(); btn.click(); });
+  });
+</script>
+</body>
+</html>
